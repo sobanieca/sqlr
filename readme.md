@@ -143,7 +143,7 @@ for details on additional options and arguments.
 
 ## Installation
 
-`sqlr` is a single binary for Linux and macOS (x64 and arm64). No runtime is
+`sqlr` is a single binary for Linux and macOS (x64 and arm64) and Android (arm64, in Termux). No runtime is
 needed.
 
 ### Option 1: Quick Install Script (Recommended)
@@ -178,7 +178,7 @@ sudo mv sqlr /usr/local/bin/
 ```
 
 Available binaries: `sqlr-linux-x64`, `sqlr-linux-arm64`, `sqlr-macos-x64`,
-`sqlr-macos-arm64`
+`sqlr-macos-arm64`, `sqlr-android-arm64`
 
 ## Updating
 
