@@ -310,7 +310,6 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     logger::init(args.iter().any(|arg| arg == "--debug"));
     logger::debug("Debug mode enabled");
-    let _ = rustls::crypto::ring::default_provider().install_default();
 
     // Hidden: `sqlr update` runs the new binary with it to rewrite the skills.
     if args == ["skill", "--refresh"] {

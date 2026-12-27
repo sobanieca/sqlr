@@ -2,9 +2,9 @@
 //! derived by PBKDF2-HMAC-SHA256 from a random salt. The result is base64 of
 //! `salt | nonce | ciphertext`.
 
-use ring::aead::{AES_256_GCM, Aad, LessSafeKey, NONCE_LEN, Nonce, UnboundKey};
-use ring::pbkdf2;
-use ring::rand::{SecureRandom, SystemRandom};
+use aws_lc_rs::aead::{AES_256_GCM, Aad, LessSafeKey, NONCE_LEN, Nonce, UnboundKey};
+use aws_lc_rs::pbkdf2;
+use aws_lc_rs::rand::{SecureRandom, SystemRandom};
 use std::num::NonZeroU32;
 
 const SALT_LEN: usize = 16;

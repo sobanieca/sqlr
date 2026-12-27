@@ -133,7 +133,6 @@ fn query(connection_string: &str, sql: &str) -> Result<QueryResult, Error> {
     let mut statement = db.prepare(sql).map_err(database_error)?;
     let names: Vec<String> = statement
         .column_names()
-        .iter()
         .map(|name| name.to_string())
         .collect();
     let mut rows = statement.query([]).map_err(database_error)?;

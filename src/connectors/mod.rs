@@ -98,7 +98,7 @@ pub fn block_on<F: Future>(future: F) -> Result<F::Output, Error> {
 /// that accepts any certificate (`rejectUnauthorized: false`,
 /// `trustServerCertificate=true`, `sslmode=require`).
 pub fn tls_config(verify: bool) -> rustls::ClientConfig {
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
+    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
     let builder = rustls::ClientConfig::builder_with_provider(provider.clone())
         .with_safe_default_protocol_versions()
         .expect("default TLS protocol versions");

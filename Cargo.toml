@@ -1,6 +1,6 @@
 [package]
 name = "sqlr"
-version = "1.1.1"
+version = "1.1.2"
 edition = "2024"
 description = "CLI tool for interacting with SQL databases"
 license = "MIT"
@@ -8,23 +8,23 @@ repository = "https://github.com/sobanieca/sqlr"
 publish = false
 
 [dependencies]
+aws-lc-rs = { version = "1", default-features = false, features = ["aws-lc-sys"] }
 libc = "0.2"
-mysql_async = { version = "0.37.1", default-features = false, features = ["minimal-rust", "rustls-tls", "ring", "tls12"] }
-ring = "0.17"
-rusqlite = { version = "0.40.2", default-features = false, features = ["bundled"] }
-rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+mysql_async = { version = "0.37.1", default-features = false, features = ["minimal-rust", "rustls-tls", "aws-lc-rs", "tls12"] }
+rusqlite = { version = "0.44", default-features = false, features = ["bundled"] }
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std", "tls12", "logging"] }
 tiberius = { version = "0.13.0", default-features = false, features = ["tds73", "rustls"] }
 tokio = { version = "1.53", default-features = false, features = ["rt", "net", "time", "io-util"] }
 tokio-postgres = { version = "0.7.18", default-features = false, features = ["runtime"] }
-tokio-postgres-rustls = { version = "0.14.0", default-features = false, features = ["ring"] }
+tokio-postgres-rustls = { version = "0.14.0", default-features = false, features = ["aws-lc-rs"] }
 tokio-util = { version = "0.7", default-features = false, features = ["compat"] }
-ureq = { version = "3.4.2", default-features = false, features = ["rustls"] }
+ureq = { version = "3.6", default-features = false, features = ["rustls"] }
 webpki-roots = "1"
 
 [workspace]
 members = ["xtask"]
 
-[profile.dev.package.ring]
+[profile.dev.package.aws-lc-sys]
 opt-level = 3
 
 [profile.release]
